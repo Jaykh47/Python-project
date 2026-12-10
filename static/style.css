@@ -1,0 +1,253 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: #f0f4ff;
+  color: #1e1e2e;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.site-header {
+  background: linear-gradient(135deg, #6c63ff 0%, #48bfe3 100%);
+  color: #fff;
+  padding: 20px 0;
+  box-shadow: 0 3px 10px rgba(108,99,255,.35);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -.5px; }
+.tagline { font-size: .9rem; opacity: .85; }
+
+/* ── Layout ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+@media (max-width: 780px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3b3a5c;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Form ── */
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.expense-form label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: #57567a;
+  margin-bottom: 2px;
+}
+.optional { font-weight: 400; color: #aaa; }
+.expense-form input,
+.expense-form select,
+.filter-form select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #d1d5e8;
+  border-radius: 8px;
+  font-size: .95rem;
+  transition: border-color .2s;
+  background: #fafbff;
+  color: #1e1e2e;
+}
+.expense-form input:focus,
+.expense-form select:focus,
+.filter-form select:focus {
+  outline: none;
+  border-color: #6c63ff;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: opacity .2s, transform .1s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary  { background: #6c63ff; color: #fff; width: 100%; text-align: center; margin-top: 6px; }
+.btn-primary:hover  { opacity: .88; }
+.btn-secondary { background: #48bfe3; color: #fff; }
+.btn-secondary:hover { opacity: .88; }
+.btn-ghost { background: #f0f0f8; color: #6c63ff; border: 1.5px solid #d1d5e8; }
+.btn-ghost:hover { background: #e8e8ff; }
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #e05;
+  font-size: .95rem;
+  padding: 4px 7px;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.btn-delete:hover { background: #ffe8ee; }
+
+/* ── Total Card ── */
+.total-card {
+  background: linear-gradient(135deg, #6c63ff 0%, #48bfe3 100%);
+  color: #fff;
+  text-align: center;
+}
+.total-label  { font-size: .9rem; opacity: .85; }
+.total-amount { font-size: 2.4rem; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; }
+
+/* ── Category Breakdown ── */
+.category-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.category-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 70px;
+  align-items: center;
+  gap: 8px;
+  font-size: .88rem;
+}
+.cat-name { font-weight: 600; color: #3b3a5c; white-space: nowrap; }
+.cat-bar-wrap {
+  background: #ededf7;
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+}
+.cat-bar {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #48bfe3);
+  border-radius: 20px;
+  transition: width .4s ease;
+  min-width: 4px;
+}
+.cat-amt { text-align: right; font-weight: 700; color: #6c63ff; }
+
+/* ── Filter ── */
+.filter-form { display: flex; flex-direction: column; gap: 10px; }
+.filter-actions { display: flex; gap: 10px; }
+
+/* ── Flash Messages ── */
+.alert {
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.alert-success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+.alert-error   { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+.alert-info    { background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }
+
+/* ── Table ── */
+.table-card { margin-top: 0; margin-bottom: 24px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+thead tr { background: #f4f4fb; }
+th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #57567a;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #e8e8f0;
+}
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0f0f7;
+  color: #1e1e2e;
+  vertical-align: middle;
+}
+tbody tr:hover { background: #f8f8ff; }
+.right { text-align: right; }
+.amount-cell { font-weight: 700; color: #3b3a5c; }
+.note-cell { color: #57567a; font-size: .88rem; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.muted { color: #aaa; font-size: .82rem; }
+
+/* ── Category Badges ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.badge-food          { background: #fff4cc; color: #a06000; }
+.badge-transport     { background: #d4f4e2; color: #1a6e3c; }
+.badge-books         { background: #d6eaff; color: #0057b3; }
+.badge-entertainment { background: #fce4ff; color: #7b00a8; }
+.badge-clothing      { background: #ffe8d6; color: #a04000; }
+.badge-health        { background: #d4f4f4; color: #006666; }
+.badge-other         { background: #ededf7; color: #57567a; }
+
+/* ── Filter badge in heading ── */
+.filter-badge {
+  font-size: .75rem;
+  background: #eef0ff;
+  color: #6c63ff;
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-weight: 600;
+}
+
+/* ── Empty state ── */
+.empty-msg {
+  text-align: center;
+  color: #aaa;
+  padding: 32px 0;
+  font-size: 1rem;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 20px 24px;
+  font-size: .82rem;
+  color: #aaa;
+  border-top: 1px solid #e8e8f0;
+  margin-top: 10px;
+}
+
+/* ── Right panel stack ── */
+.right-panel { display: flex; flex-direction: column; }
